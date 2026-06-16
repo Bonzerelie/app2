@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+    <meta name="theme-color" content="#0f172a"/>
+    <title>Audiation: Hum The Note - Ear Training Lab</title>
+    <link href="../../shared/global.css" rel="stylesheet"/>
+    <link href="audiationnotescss.css" rel="stylesheet"/>
+  </head>
+<body>
+  <div class="app">
+
+    <!-- ── App Logo ── -->
+    <header class="hero">
+      <div class="app-titleWrap" id="titleWrap">
+        <img alt="The Ear Training Lab" class="app-titleImg img-dark" src="../../images/hometitle.png"
+             onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <img alt="The Ear Training Lab" class="app-titleImg img-light" src="../../images/titlelight.png"
+             onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <h1 id="fallbackTitle" class="fallback-title hidden">The Ear Training Lab</h1>
+      </div>
+    </header>
+
+    <h2 class="gameMainTitle">Audiation: Hum The Note</h2>
+
+    <!-- ── Navigation & Controls ── -->
+    <section aria-label="game controls" class="controlsPanel">
+      <div class="actionsGrid">
+        <button id="homeBtn"     class="btn icon-btn primary"   type="button" aria-label="Home"        title="Home">🏠</button>
+        <button id="settingsBtn" class="btn icon-btn btn-orange" type="button" aria-label="Settings"   title="Settings">⚙️</button>
+        <button id="infoBtn"     class="btn icon-btn btn-teal"   type="button" aria-label="Information" title="How to Play">ℹ️</button>
+      </div>
+      <div class="mainActionRow">
+        <button class="btn primary pulse" id="beginBtn" type="button">Begin Game</button>
+        <button class="btn pause-btn"     id="pauseBtn" type="button" disabled>Pause</button>
+      </div>
+    </section>
+
+    <!-- ── Game Display Panel ── -->
+    <section class="gameDisplayPanel" id="gameDisplayPanel" aria-live="polite">
+      <div class="gameTextWrap">
+        <div class="idleHint" id="idleHint">Press <strong>Begin Game</strong> to start!</div>
+        <div class="mainPhaseText" id="mainText"></div>
+        <div class="countdownNum"  id="countdownNum"></div>
+        <div class="feedbackText"  id="feedbackText"></div>
+      </div>
+    </section>
+
+    <!-- ── Tuner Dial ── -->
+    <section class="tunerSection inactive" id="tunerSection" aria-label="Tuner">
+      <div class="tunerHeader">
+        <span class="tunerTitle">Live Tuner</span>
+        <span class="tunerTargetLabel" id="tunerTargetLabel"></span>
+      </div>
+      <canvas id="tunerCanvas"></canvas>
+      <div class="tunerCentsLabel" id="tunerCentsLabel">—</div>
+    </section>
+
+    <!-- ══════════════ MODALS ══════════════ -->
+
+    <!-- Intro -->
+    <div class="modal" id="introModal" aria-modal="true" role="dialog" aria-labelledby="introTitle">
+      <div class="modalCard">
+        <h2 class="modalGameTitle">Audiation: Hum The Note</h2>
+        <h2 class="modalGameSubtitle" id="introTitle">How to Play</h2>
+        <div class="modalBody">
+          <p>A note is played. Listen carefully — then <strong>sing it back</strong> as accurately as you can!</p>
+          <p>The live tuner lights up while you're singing, showing your pitch in real time. The needle turns <strong style="color:#22c55e;">green</strong> when you're within 5 cents (very close!).</p>
+          <p>The game scores you on how close your average pitch was, in <strong>cents</strong> (100 cents = 1 semitone). Select the range that suits your voice.</p>
+          <div class="settingsGrid">
+            <div class="inlineControl">
+              <label class="settingsLabel" for="introRangeSelect">Vocal Range</label>
+              <select class="compactSelect" id="introRangeSelect">
+                <option value="low">Low (G2–A3)</option>
+                <option value="medium" selected>Medium (C3–C4)</option>
+                <option value="high">High (G3–G4)</option>
+              </select>
+            </div>
+            <div class="inlineControl">
+              <label class="settingsLabel" for="introSoundSelect">Sound</label>
+              <select class="compactSelect" id="introSoundSelect">
+                <option value="piano" selected>Piano</option>
+                <option value="tone">Tone</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modalActions side-by-side-actions">
+          <button class="btn btn-large btn-orange"    id="introHomeBtn"  type="button">Back Home</button>
+          <button class="btn btn-large primary pulse" id="introBeginBtn" type="button">Let's Go!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="modal hidden" id="settingsModal" aria-modal="true" role="dialog" aria-labelledby="settingsTitle">
+      <div class="modalCard">
+        <h2 class="modalTitle" id="settingsTitle">Settings ⚙️</h2>
+        <div class="modalBody text-left">
+          <p class="settingsHint">Changing the vocal range will restart the game.</p>
+          <div class="settingsGrid">
+            <div class="inlineControl">
+              <label class="settingsLabel" for="settingsRangeSelect">Vocal Range</label>
+              <select class="compactSelect" id="settingsRangeSelect">
+                <option value="low">Low (G2–A3)</option>
+                <option value="medium" selected>Medium (C3–C4)</option>
+                <option value="high">High (G3–G4)</option>
+              </select>
+            </div>
+            <div class="inlineControl">
+              <label class="settingsLabel" for="settingsSoundSelect">Sound</label>
+              <select class="compactSelect" id="settingsSoundSelect">
+                <option value="piano" selected>Piano</option>
+                <option value="tone">Tone</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modalActions">
+          <button class="btn btn-large primary btn-block"       id="settingsApplyBtn"  type="button">Apply &amp; Restart</button>
+          <button class="btn btn-large secondary-btn btn-block" id="settingsCancelBtn" type="button">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div class="modal hidden" id="infoModal" aria-modal="true" role="dialog" aria-labelledby="infoTitle">
+      <div class="modalCard">
+        <h2 class="modalTitle" id="infoTitle">How To Play ℹ️</h2>
+        <div class="modalBody text-left">
+          <p>A note is played. Your task is to <strong>sing that note back</strong> as accurately as possible.</p>
+          <p>After a countdown you'll have <strong>4 seconds</strong> to sustain the note. The tuner dial comes alive and shows your pitch in real time. The needle turns <strong>green</strong> when you are within 5 cents — that's very accurate!</p>
+          <p>The game clips the beginning and end of your singing (to ignore pitch attack and decay) and takes the <strong>median pitch</strong> of the middle portion to score you.</p>
+          <p><strong>Cents</strong> are hundredths of a semitone. ±10¢ is excellent. ±40¢ is noticeably flat or sharp.</p>
+          <p>Use <strong>⚙️ Settings</strong> to change vocal range if the notes are too high or too low for you.</p>
+          <p><strong>Pause</strong> pauses countdowns — it cannot interrupt an active note or singing window.</p>
+        </div>
+        <div class="modalActions">
+          <button class="btn btn-large primary btn-block" id="infoCloseBtn" type="button">Got it!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leave confirmation -->
+    <div class="modal hidden" id="leaveModal" aria-modal="true" role="dialog" aria-labelledby="leaveTitle">
+      <div class="modalCard modalCard-sm">
+        <h2 class="modalTitle" id="leaveTitle" style="color:var(--danger);">Leave Game?</h2>
+        <div class="modalBody text-left">
+          <p>Returning home will end your current session.</p>
+        </div>
+        <div class="modalActions" style="margin-top:16px;">
+          <button class="btn btn-large danger-btn btn-block"    id="leaveConfirmBtn" type="button">Leave</button>
+          <button class="btn btn-large secondary-btn btn-block" id="leaveCancelBtn"  type="button">Stay</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="audiationnotesscript.js"></script>
+  </div>
+</body>
+</html>

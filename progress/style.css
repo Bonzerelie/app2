@@ -1,0 +1,297 @@
+/* Local styles specific to the Progress & Results page */
+
+.stats-overview {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.stat-box {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 2px solid var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: 0 4px 0 var(--bg-elevated);
+}
+
+.stat-val {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+}
+
+/* --- OVERVIEW GRID (2 Columns on Desktop) --- */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (min-width: 580px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --- SCORE TIERS (Tasteful Gradients) --- */
+/* Tier 1: < 50% (Red) */
+.summary-card.tier-1 { 
+  border-color: #ef4444; 
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, var(--bg-surface) 60%);
+}
+.summary-card.tier-1:hover { background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, var(--bg-surface) 70%); }
+
+/* Tier 2: 50% - 74% (Amber) */
+.summary-card.tier-2 { 
+  border-color: #f59e0b; 
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08) 0%, var(--bg-surface) 60%);
+}
+.summary-card.tier-2:hover { background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, var(--bg-surface) 70%); }
+
+/* Tier 3: 75% - 90% (Green) */
+.summary-card.tier-3 { 
+  border-color: #10b981; 
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, var(--bg-surface) 60%);
+}
+.summary-card.tier-3:hover { background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, var(--bg-surface) 70%); }
+
+/* Tier 4: > 90% (Purple / Mastery) */
+.summary-card.tier-4 { 
+  border-color: #a78bfa; 
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, var(--bg-surface) 60%);
+}
+.summary-card.tier-4:hover { background: linear-gradient(135deg, rgba(167, 139, 250, 0.12) 0%, var(--bg-surface) 70%); }
+
+
+.diff-block-title {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+/* Detail View Header */
+.detail-header {
+  margin-bottom: 16px;
+  text-align: center;
+}
+.detail-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin-top: 16px;
+  line-height: 1.2;
+}
+
+/* Custom Chart Containers */
+.chart-container {
+  background: var(--bg-surface);
+  border: 2px solid var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: 0 4px 0 var(--bg-elevated);
+  margin-bottom: 16px;
+  position: relative; 
+}
+
+.chart-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+canvas.progress-chart {
+  width: 100%;
+  height: 200px;
+  display: block;
+  cursor: crosshair; 
+}
+
+/* Miniature Sparkline Charts */
+.mini-chart-wrap {
+  width: 100%;
+  height: 45px;
+  margin: 14px 0;
+  position: relative;
+}
+canvas.mini-chart {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.mini-chart-empty {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.chart-tooltip {
+  position: absolute;
+  background: var(--bg-modal);
+  backdrop-filter: blur(4px);
+  border: 2px solid var(--bg-elevated);
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  pointer-events: none; 
+  transform: translate(-50%, -100%);
+  margin-top: -12px; 
+  z-index: 10;
+  box-shadow: var(--shadow-soft);
+  min-width: 130px;
+  color: var(--text-main);
+  text-align: left;
+}
+.chart-tooltip.hidden {
+  display: none !important;
+}
+
+/* History Toggle Button */
+.history-toggle-btn {
+  background: var(--bg-surface);
+  border: 2px dashed var(--bg-elevated);
+  color: var(--text-main);
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  width: 100%;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 24px;
+}
+.history-toggle-btn:hover {
+  background: var(--bg-elevated);
+}
+
+/* Cards & Lists */
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.results-list.hidden {
+  display: none !important;
+}
+
+.summary-card, .result-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-soft);
+  animation: fadeIn 0.3s ease-in-out;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.2s, background 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-card:hover { border-color: var(--accent); }
+.summary-card:active { transform: translateY(2px); }
+
+.result-card { cursor: default; }
+.result-card:hover { border-color: var(--bg-elevated); }
+.result-card:active { transform: none; }
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 2px solid var(--bg-elevated);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.result-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--text-main);
+  margin: 0;
+}
+
+.result-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: right;
+  line-height: 1.4;
+}
+
+.result-meta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-base);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.result-scores {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.score-tally {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.score-tally .correct { color: var(--info-teal); }
+.score-tally .incorrect { color: var(--danger); }
+
+.score-accuracy {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+/* Action button inside summary card */
+.view-details-btn {
+  margin-top: 12px;
+  width: 100%;
+  background: rgba(64, 134, 246, 0.1);
+  color: var(--accent);
+  border: 2px solid rgba(64, 134, 246, 0.3);
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 40px 20px;
+  background: var(--bg-surface);
+  border: 2px dashed var(--bg-elevated);
+  border-radius: var(--radius-md);
+}

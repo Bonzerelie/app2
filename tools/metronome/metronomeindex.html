@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <meta name="theme-color" content="#0f172a"/>
+  <title>Metronome - Ear Training Lab</title>
+  <link href="../../shared/global.css" rel="stylesheet"/>
+  <link href="metronomestyle.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app metro-page">
+
+    <header class="hero">
+      <div aria-label="The Ear Training Lab" class="app-titleWrap">
+        <img alt="The Ear Training Lab" class="app-titleImg img-dark" src="../../images/hometitle.png" onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <img alt="The Ear Training Lab" class="app-titleImg img-light" src="../../images/titlelight.png" onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <h1 id="fallbackTitle" class="fallback-title hidden">The Ear Training Lab</h1>
+      </div>
+    </header>
+
+    <h2 class="gameMainTitle">Simple Metronome ⏱️</h2>
+    <p class="metro-instructions">You can configure this metronome to play almost any common beat, with subdivisions including triplets, plus the option for 2 different bars.</p>
+
+
+    <section aria-label="controls" class="controlsPanel">
+      <div class="actionsGrid">
+        <button id="homeBtn"   class="btn icon-btn primary"             type="button" aria-label="Home" title="Home">🏠</button>
+        <button id="btn-play"  class="btn primary   flex-text-btn"      type="button">▶ Play</button>
+        <button id="btn-reset" class="btn btn-teal flex-text-btn" type="button">🔄 Reset</button>
+      </div>
+    </section>
+
+    <!-- Stacked: canvas tile above, controls tile below -->
+    <div class="metro-stack">
+
+      <!-- Canvas tile: rings (+ dots below) on left, BPM info on right -->
+      <div class="metro-tile metro-canvas-tile">
+        <div class="metro-ring-area">
+          <div class="metro-canvas-wrap">
+            <canvas id="visuals"></canvas>
+          </div>
+          <div class="metro-dots-strip" id="beatDots"></div>
+        </div>
+        <div id="bpm-container">
+          <div id="bpm-number">80</div>
+          <div id="bpm-label">BPM</div>
+          <div class="metro-bpm-hint">Click / click &amp; drag<br>to change</div>
+        </div>
+      </div>
+
+      <!-- Controls tile -->
+      <div class="metro-tile metro-ctrl-tile">
+
+        <div class="metro-ctrl-grid">
+
+          <div class="metro-ctrl-col">
+            <span class="metro-ctrl-label">BPM</span>
+            <input type="number" id="ctrl-bpm" value="80" min="10" max="300"/>
+          </div>
+
+          <div class="metro-ctrl-col">
+            <span class="metro-ctrl-label">Bar 1</span>
+            <select id="m1-beats">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4" selected>4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+
+          <div class="metro-ctrl-col">
+            <span class="metro-ctrl-label">Bar 2</span>
+            <select id="m2-beats">
+              <option value="0" selected>Off</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+          </div>
+
+          <div class="metro-ctrl-col">
+            <span class="metro-ctrl-label">Subdivisions</span>
+            <select id="subdivisions">
+              <option value="1" selected>None</option>
+              <option value="2">Eighth Notes</option>
+              <option value="3">Triplets</option>
+              <option value="4">Sixteenth Notes</option>
+              <option value="6">Sextuplets</option>
+              <optgroup label="─── Swing Eighths ───">
+                <option value="swing-2-0.600">Swing 8ths — Light</option>
+                <option value="swing-2-0.667">Swing 8ths — Medium</option>
+                <option value="swing-2-0.750">Swing 8ths — Hard</option>
+              </optgroup>
+              <optgroup label="─── Swing Sixteenths ───">
+                <option value="swing-4-0.600">Swing 16ths — Light</option>
+                <option value="swing-4-0.667">Swing 16ths — Medium</option>
+                <option value="swing-4-0.750">Swing 16ths — Hard</option>
+              </optgroup>
+            </select>
+          </div>
+
+        </div>
+          <button id="btn-tap" class="btn btn-orange metro-tap-btn" type="button">Tap Tempo</button>
+      </div>
+
+    </div>
+
+  </div>
+  <script src="metronomescript.js"></script>
+</body>
+</html>

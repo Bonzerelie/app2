@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <meta name="theme-color" content="#0f172a"/>
+  <title>Chromatic Tuner - Ear Training Lab</title>
+  <link href="../../shared/global.css" rel="stylesheet"/>
+  <link href="tunerstyle.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app tuner-page">
+
+    <header class="hero">
+      <div aria-label="The Ear Training Lab" class="app-titleWrap">
+        <img alt="The Ear Training Lab" class="app-titleImg img-dark" src="../../images/hometitle.png"
+             onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <img alt="The Ear Training Lab" class="app-titleImg img-light" src="../../images/titlelight.png"
+             onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <h1 id="fallbackTitle" class="fallback-title hidden">The Ear Training Lab</h1>
+      </div>
+    </header>
+
+    <h2 class="gameMainTitle">Chromatic Tuner 🎵</h2>
+
+    <section aria-label="controls" class="controlsPanel">
+      <div class="actionsGrid">
+        <button id="homeBtn"      class="btn icon-btn primary"        type="button" aria-label="Home" title="Home">🏠</button>
+        <button id="btn-settings" class="btn flex-text-btn btn-orange" type="button" aria-label="Settings" title="Settings">⚙️ Settings</button>
+        <button id="btn-info"     class="btn flex-text-btn btn-teal"   type="button" aria-label="Info" title="Info">ℹ️ Info</button>
+      </div>
+    </section>
+
+    <!-- Stacked: animation tile above, cents meter below -->
+    <div class="tuner-stack">
+
+      <!-- Animation tile: Chladni canvas left, note info right -->
+      <div class="tuner-tile tuner-anim-tile">
+
+        <div class="tuner-canvas-area">
+          <canvas id="chladni-canvas"></canvas>
+        </div>
+
+        <div class="tuner-note-panel" id="note-panel">
+          <div class="tuner-note-name" id="note-name">—</div>
+          <div class="tuner-note-enharmonic" id="note-enharmonic"></div>
+          <div class="tuner-pitch-dot-track">
+            <div class="tuner-pitch-dot-labels">
+              <span>♭</span>
+              <span>♯</span>
+            </div>
+            <div class="tuner-pitch-dot-bar">
+              <div class="tuner-pitch-dot" id="pitch-dot"></div>
+            </div>
+          </div>
+          <button class="tuner-ref-btn" id="btn-ref-pitch" type="button">A = <span id="ref-display">440</span> Hz</button>
+
+          <!-- Tone Generator -->
+          <div class="tone-gen" id="tone-gen">
+            <button id="tone-toggle" class="tone-toggle-btn" type="button">♪ Tone: OFF</button>
+            <div class="tone-freq-row">
+              <span id="tone-freq-display" class="tone-freq-val" title="Tap to edit frequency">440</span>
+              <span class="tone-freq-unit">Hz</span>
+              <input id="tone-freq-input" class="tone-freq-edit" type="number" min="0" max="20000" step="1" value="440"/>
+            </div>
+            <input id="tone-slider" class="tone-slider" type="range" min="0" max="1000" value="615"/>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Cents meter tile -->
+      <div class="tuner-tile tuner-meter-tile">
+        <div class="tuner-meter-label-row">
+          <span class="tuner-meter-label">♭ FLAT</span>
+          <span class="tuner-meter-label-center" id="cents-value">— ¢</span>
+          <span class="tuner-meter-label">SHARP ♯</span>
+        </div>
+        <div class="tuner-meter-track" id="meter-track">
+          <canvas id="meter-canvas"></canvas>
+          <div class="tuner-meter-dot" id="meter-dot"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="tuner-settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tunerSettingsTitle">
+    <div class="modalCard modalCard-sm">
+      <h2 class="modalTitle" id="tunerSettingsTitle">⚙️ Settings</h2>
+      <div class="tuner-settings-body">
+
+        <div class="tuner-setting-row">
+          <div class="tuner-setting-info">
+            <span class="tuner-setting-name">In-Tune Threshold</span>
+            <span class="tuner-setting-desc">Cents tolerance to show "in tune"</span>
+          </div>
+          <div class="tuner-ref-input-wrap">
+            <input id="threshold-input" class="tuner-ref-input" type="number" min="1" max="20" step="1" value="5"/>
+            <span class="tuner-ref-unit">¢</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="modalActions">
+        <button id="close-tuner-settings" class="btn btn-large primary btn-block" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reference Pitch Modal -->
+  <div id="ref-pitch-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="refPitchTitle">
+    <div class="modalCard modalCard-sm">
+      <h2 class="modalTitle" id="refPitchTitle">Reference Pitch</h2>
+      <div class="ref-pitch-body">
+        <div class="ref-pitch-display">A = <span id="ref-modal-val">440</span> Hz</div>
+        <div class="ref-pitch-controls">
+          <button id="ref-btn-down" class="btn ref-step-btn" type="button">▼</button>
+          <input id="ref-modal-input" class="tuner-ref-input ref-modal-num" type="number" min="420" max="460" step="1" value="440"/>
+          <button id="ref-btn-up" class="btn ref-step-btn" type="button">▲</button>
+        </div>
+        <div class="ref-pitch-range-hint">Range: 420 – 460 Hz</div>
+      </div>
+      <div class="modalActions">
+        <button id="close-ref-pitch-modal" class="btn btn-large primary btn-block" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div id="tuner-info-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tunerInfoTitle">
+    <div class="modalCard modalCard-sm">
+      <h2 class="modalTitle" id="tunerInfoTitle">ℹ️ How to Use</h2>
+      <div class="tuner-info-body">
+        <p>Allow microphone access when prompted. Play or sing a note.</p>
+        <p>The <strong>Chladni pattern</strong> on the left reacts to your pitch — particles converge when you're close to a note.</p>
+        <p>The <strong>cents meter</strong> at the bottom shows how sharp or flat you are. The dot turns green when you're in tune.</p>
+        <p>Tap <strong>A = 440 Hz</strong> in the note panel to set your reference pitch (420–460 Hz).</p>
+        <p>Use the <strong>Tone generator</strong> to play a reference sine wave. Tap the frequency to type it manually.</p>
+      </div>
+      <div class="modalActions">
+        <button id="close-tuner-info" class="btn btn-large primary btn-block" type="button">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Microphone permission error modal -->
+  <div class="modal hidden" id="micErrorModal" aria-modal="true" role="alertdialog" aria-labelledby="micErrorTitle">
+    <div class="modalCard modalCard-sm">
+      <h2 class="modalTitle" id="micErrorTitle" style="color:var(--danger);">🎤 Microphone Access Needed</h2>
+      <div class="modalBody text-left">
+        <p id="micErrorMsg">The tuner needs microphone access to detect pitch.</p>
+        <p style="margin-top:8px;" id="micErrorHint"></p>
+      </div>
+      <div class="modalActions" style="margin-top:16px;">
+        <button class="btn btn-large primary btn-block" id="micRetryBtn" type="button">Try Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="tunerscript.js"></script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+:root {
+  /* High Contrast Dark Ed-Tech Palette (Refined) */
+  --bg-base: #0f172a; 
+  --bg-surface: #1e293b;
+  --bg-elevated: #334155;
+  --bg-modal: rgba(15, 23, 42, 0.85);
+  
+  --text-main: #ffffff;
+  --text-muted: #cbd5e1;
+  --text-input: #ffffff;
+  
+  /* Primary Action (Softer Pastel Blue) */
+  --accent: #4086f6;
+  --accent-shadow: #245cb0; 
+  --accent-glow: rgba(110, 162, 245, 0.4);
+  
+  /* Destructive */
+  --danger: #ef4444;
+  --danger-shadow: #b91c1c;
+  
+  /* Info (Teal) */
+  --info-teal: #0cbc67;
+  --info-shadow: #0d9443;
+  
+  /* User Settings (Softer Pastel Orange) */
+  --next-orange: #ff7f2a;
+  --next-shadow: #d46b29;
+
+  /* Inactive Tabs (Greyed-out Blue / Slate) */
+  --muted-blue: #64748b;
+  --muted-blue-shadow: #475569;
+
+  /* Active Tabs (Lighter Blue Green) */
+  --active-teal: #06b6d4;
+  --active-teal-shadow: #0891b2;
+
+  /* ---- Spacing ---- */
+  --page-top-gap: 30px; /* Gap from top of viewport to page content — tweak here */
+
+  /* ---- Global font size offset ---- */
+  /* Add to (or subtract from) every font-size in the app in one place.
+     0px  = default sizes.
+    -2px  = all text 2 px smaller.
+    +2px  = all text 2 px larger.
+     Any font-size written as calc(Xpx + var(--font-adjust)) will respond. */
+  --font-adjust: 0px;
+
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  
+  --font-main: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Light Mode Variables --- */
+body.light-theme {
+  --bg-base: #f1f5f9; 
+  --bg-surface: #ffffff;
+  --bg-elevated: #e2e8f0;
+  --bg-modal: rgba(241, 245, 249, 0.9);
+  
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --text-input: #0f172a;
+
+  --shadow-soft: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Global Resets --- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg-base);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.hidden { display: none !important; }
+
+/* --- Layout Container --- */
+.app {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--page-top-gap) 12px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px; 
+  min-height: 100vh;
+}
+
+/* --- Headers & Hero --- */
+.hero { text-align: center; }
+.app-titleWrap { display: flex; justify-content: center; align-items: center; min-height: 60px; }
+.app-titleImg { max-width: 100%; height: auto; object-fit: contain; }
+.fallback-title { font-size: max(11pt, calc(26px + var(--font-adjust))); font-weight: 900; color: var(--text-main); letter-spacing: -0.5px; }
+
+/* Title Image Toggling */
+.img-light { display: none; }
+body.light-theme .img-dark { display: none; }
+body.light-theme .img-light { display: block; }
+
+/* The outlined panel for the greeting */
+.welcome-panel {
+  background: var(--bg-surface);
+  border: 0px solid var(--bg-elevated);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-soft);
+  margin-top: 8px;
+  margin-bottom: -4px;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.welcome-heading {
+  text-align: center;
+  font-size: max(11pt, calc(20px + var(--font-adjust)));
+  font-weight: 900;
+  color: var(--text-main);
+  margin: 0; 
+  line-height: 1.3;
+}
+
+/* --- Core Ed-Tech Buttons --- */
+.btn {
+  font-family: var(--font-main);
+  height: 52px; 
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: max(11pt, calc(16px + var(--font-adjust)));
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.3s, color 0.3s, border-color 0.3s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 0 16px;
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+}
+
+body.light-theme .btn { box-shadow: 0 4px 0 #cbd5e1; }
+.btn-large { height: 64px; font-size: max(11pt, calc(18px + var(--font-adjust))); border-radius: var(--radius-md); }
+.btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0px 0 transparent !important; }
+.btn-block { width: 100%; }
+
+/* Explicit 2px solid border mapping to the shadow colors */
+.primary { 
+  background: var(--accent); 
+  color: #fff; 
+  border: 2px solid var(--accent-shadow); 
+  box-shadow: 0 4px 0 var(--accent-shadow); 
+}
+body.light-theme .primary { box-shadow: 0 4px 0 var(--accent-shadow); }
+
+.danger-btn { 
+  background: var(--danger); 
+  color: #fff; 
+  border: 2px solid var(--danger-shadow); 
+  box-shadow: 0 4px 0 var(--danger-shadow); 
+}
+body.light-theme .danger-btn { box-shadow: 0 4px 0 var(--danger-shadow); }
+
+/* --- Top Actions Layout --- */
+.top-actions-row {
+  display: flex;
+  gap: 4px;
+  /* Row shrinks with the page; buttons inside share the available space */
+  min-width: 0;
+  margin-bottom: -8px;
+}
+
+/* Progress & Results button — grows to fill leftover space, shrinks below min */
+.progress-btn {
+  flex: 1 1 auto;         /* grow AND shrink freely */
+  min-width: 140px;       /* ← minimum width — edit this */
+  justify-content: center;
+  font-size: max(11pt, calc(16px + var(--font-adjust)));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Settings ⚙️ and Info ℹ️ icon buttons — size to their emoji content */
+.icon-btn {
+  flex: 0 1 auto;         /* don't grow, but DO shrink if needed */
+  min-width: 44px;        /* ← minimum width — edit this */
+  width: auto;            /* size driven by content + padding */
+  padding: 0 14px;
+  font-size: max(11pt, calc(24px + var(--font-adjust)));
+}
+
+/* Filter & Sort Bar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  justify-content: center; 
+  margin-bottom: 0px;
+}
+
+/* Half height mini-buttons */
+.mini-btn {
+  height: 32px;
+  font-size: max(11pt, calc(11pt + var(--font-adjust)));
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+}
+
+.btn-orange {
+  background: var(--next-orange);
+  color: #fff;
+  border: 2px solid var(--next-shadow);
+  box-shadow: 0 4px 0 var(--next-shadow);
+}
+body.light-theme .btn-orange { box-shadow: 0 4px 0 var(--next-shadow); }
+
+.btn-teal {
+  background: var(--info-teal);
+  color: #fff;
+  border: 2px solid var(--info-shadow);
+  box-shadow: 0 4px 0 var(--info-shadow);
+}
+body.light-theme .btn-teal { box-shadow: 0 4px 0 var(--info-shadow); }
+
+/* Semi-transparent Grey Buttons */
+.btn-glass-grey {
+  background: rgba(203, 213, 225, 0.15); 
+  color: var(--text-main);
+  border: 2px solid rgba(203, 213, 225, 0.3);
+  box-shadow: 0 4px 0 rgba(203, 213, 225, 0.3);
+}
+body.light-theme .btn-glass-grey {
+  background: rgba(148, 163, 184, 0.25); 
+  border-color: rgba(148, 163, 184, 0.5);
+  box-shadow: 0 4px 0 rgba(148, 163, 184, 0.5);
+}
+
+/* --- Navigation Tabs --- */
+.nav-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  row-gap: 14px;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.nav-btn {
+  height: 42px;
+  min-width: 48px;
+  font-size: max(11pt, calc(16px + var(--font-adjust)));
+  padding: 0 6px;
+  margin-bottom: -6px;
+}
+
+.tab-btn {
+  background: var(--muted-blue);
+  color: #fff;
+  border: 2px solid var(--muted-blue-shadow);
+  box-shadow: 0 4px 0 var(--muted-blue-shadow);
+}
+
+/* Under 320px, drop the nav tabs (Games, Quizzes, etc.) and the Progress &
+   Results button text by 1pt so they fit more comfortably at this width.
+   289px and 259px below step down by another 1pt each on top of this -
+   they must stay AFTER this rule (same specificity, so source order
+   decides, and each narrower breakpoint needs to win over this one). */
+@media (max-width: 319px) {
+  .nav-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) - 1pt));
+  }
+  .progress-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) - 1pt));
+  }
+}
+
+/* Under 290px, one more 1pt step down (2pt total off the 16px base). */
+@media (max-width: 289px) {
+  .nav-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) - 2pt));
+  }
+  .progress-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) - 2pt));
+  }
+}
+
+/* Under 260px, one more 1pt step down (3pt total off the 16px base). */
+@media (max-width: 259px) {
+  .nav-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) - 3pt));
+  }
+  .progress-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) - 3pt));
+  }
+}
+
+/* Under 250px there's no room left for 3 nav columns - drop to 2 (so the
+   6 tabs become 3 rows of 2). That frees up width per button, so claw back
+   3pt of the shrinking above (16px - 3pt + 3pt = back to the normal 16px
+   base). The Progress & Results button also switches from a single
+   truncated line to wrapping across two lines so its label stays fully
+   readable at this width. */
+@media (max-width: 249px) {
+  .nav-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nav-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust)));
+  }
+  .progress-btn {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    text-align: center;
+    line-height: 1.15;
+    height: auto;
+    min-height: 52px;
+    padding: 6px 12px;
+  }
+}
+
+/* Above 330px there's room to bump the Progress & Results button text up
+   1pt from its 16px base. Must stay BEFORE the 351px rule below - same
+   specificity, so source order decides, and widths over 350px satisfy
+   both rules, needing the later +2pt rule to win there. */
+@media (min-width: 331px) {
+  .progress-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) + 1pt));
+  }
+}
+
+/* Above 350px, one more 1pt step up (2pt total off the 16px base),
+   stacking on top of the 331px rule above. Must stay AFTER that rule for
+   the same source-order reason. */
+@media (min-width: 351px) {
+  .progress-btn {
+    font-size: max(11pt, calc(16px + var(--font-adjust) + 2pt));
+  }
+}
+
+/* Under 260px the row ran out of space - progress-btn's 140px min-width
+   (set above in .progress-btn) left no room for the Settings ⚙️ and Info
+   ℹ️ icon buttons, pushing them off the edge of the page. Let it shrink
+   narrower than that so the icon buttons stay on screen. */
+@media (max-width: 259px) {
+  .progress-btn {
+    min-width: 60px;
+  }
+}
+
+/* Under 210px even a shrunk progress-btn doesn't leave enough room for
+   both icon buttons - wrap onto two rows instead: Progress & Results
+   takes the full top row, Settings and Info share the row underneath.
+   The nav tabs (Games, Quizzes, etc.) also drop straight to a flat 12pt
+   here instead of stacking another 1pt step. */
+@media (max-width: 209px) {
+  .top-actions-row {
+    flex-wrap: wrap;
+    margin-bottom: 0;
+  }
+  .progress-btn {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+  .icon-btn {
+    flex: 1 1 auto;
+  }
+  .nav-btn {
+    font-size: max(11pt, calc(12pt + var(--font-adjust)));
+  }
+}
+
+.tab-btn.active {
+  background: var(--active-teal); 
+  border-color: var(--active-teal-shadow); 
+  box-shadow: 0 4px 0 var(--active-teal-shadow); 
+}
+body.light-theme .tab-btn.active {
+  box-shadow: 0 4px 0 var(--active-teal-shadow);
+}
+
+/* --- Content Areas & Tiles --- */
+.content-container { min-height: 200px; }
+.content-section { animation: fadeIn 0.3s ease-in-out; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.tile-grid {
+  display: grid;
+  /* Min 3 columns. minmax(0, 1fr) ensures content NEVER breaks the grid width */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 4px;
+}
+
+/* Switches to 4 columns when the screen allows */
+@media (min-width: 520px) {
+  .tile-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Note: tiles used to "zoom" down as a whole below 299px so 3 columns always
+   fit. That scaled the text down with everything else, breaking the 12pt
+   font floor below, so it's been removed - tiles now just narrow naturally
+   (minmax(0, 1fr) above) and text wraps instead of shrinking past 12pt. */
+
+/* Below 403px, 3 columns gets too cramped for the 12pt text floor - drop to
+   2 columns so tiles stay wide enough to read comfortably. */
+@media (max-width: 403px) {
+  .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tile-btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  /* 3/4-column default. Was 2/3 (height = 1.5x width), reduced 20% to
+     5/6 (1.2x width), nudged back up slightly to 4/5 (height = 1.25x
+     width). Narrower breakpoints below override this further for the
+     2-column layout. */
+  aspect-ratio: 4 / 5;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-surface); color: var(--text-main); text-decoration: none;
+  border: 2px solid var(--tile-diff-color, var(--bg-elevated));  border-radius: 10px;
+
+  /* Dynamic font size: scales with tile width, but never smaller than 12pt.
+     Ceiling must stay above the floor or clamp() collapses to a constant.
+     (Below this width the clamp already naturally settles at the 12pt
+     floor on its own, so no separate narrow-width breakpoint is needed.
+     script.js may shrink an individual tile further than this, down to
+     the same 12pt floor, if a word would otherwise be forced to split
+     across two lines - see fitTileLabelsToAvoidWordBreak.) */
+  font-size: clamp(12pt, 3.2vw, calc(22px + var(--font-adjust))); font-weight: 700;
+  line-height: 1.2;
+
+  box-shadow: 0 6px 0 var(--bg-elevated);
+  transition: transform 0.1s, box-shadow 0.1s, background-color 0.2s, border-color 0.2s;
+  cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+
+/* 3/4-column tiles use aspect-ratio 5/6 (height = 1.2x width, set above).
+   At 2 columns tiles get noticeably wider, so drop to 4/3 (height =
+   0.75x width) to keep them from getting too tall. This rule must stay
+   AFTER the base .tile-btn rule above - same specificity, so source
+   order decides, and a rule placed before the base .tile-btn would
+   always lose regardless of the media query. */
+@media (max-width: 403px) {
+  .tile-btn {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* Below 340px tiles get narrow enough that the halved height above feels
+   too squashed - claw back about 25% of that height (0.75x width * 1.25
+   = 0.9375x width, i.e. 16/15). Still shorter than the original 1.5x
+   width, just not as short as the plain 2-column height. Must stay AFTER
+   both .tile-btn rules above for the same source-order reason. */
+@media (max-width: 339px) {
+  .tile-btn {
+    aspect-ratio: 16 / 15;
+  }
+}
+
+/* Below 320px, tiles get 20% taller than the 16/15 above (height = width *
+   15/16 * 1.2 = width * 1.125, i.e. 8/9). Must stay AFTER the 339px rule
+   above for the same source-order reason. */
+@media (max-width: 319px) {
+  .tile-btn {
+    aspect-ratio: 8 / 9;
+  }
+}
+
+/* Below 290px stays at the same 8/9 height as the 320px tier above - this
+   used to be where the +20% step started; that boundary just moved up to
+   320px, so this is now a no-op repeat (kept in case a further step is
+   wanted below 290px later). Must stay AFTER the 319px rule for the same
+   source-order reason. */
+@media (max-width: 289px) {
+  .tile-btn {
+    aspect-ratio: 8 / 9;
+  }
+}
+
+/* Below 282px, tiles get 30% taller than the 8/9 tier above
+   (height = width * 9/8 * 1.3 = width * 1.4625 = width * 117/80, so as a
+   width:height ratio that's 80/117). Must stay AFTER the 289px rule above
+   for the same source-order reason. */
+@media (max-width: 281px) {
+  .tile-btn {
+    aspect-ratio: 80 / 117;
+  }
+}
+
+/* Above 450px there's enough room to bump tile text up 1pt (floor 12pt ->
+   13pt, same ceiling/scaling otherwise). Must stay AFTER the base .tile-btn
+   rule for the same source-order reason as the aspect-ratio overrides above. */
+@media (min-width: 451px) {
+  .tile-btn {
+    font-size: clamp(13pt, 3.2vw, calc(22px + var(--font-adjust)));
+  }
+}
+
+/* Above 465px there's room for one more 1pt step (13pt -> 14pt floor),
+   stacking on top of the 451px breakpoint above. Same ceiling/scaling
+   otherwise. Must stay AFTER that rule for the same source-order reason. */
+@media (min-width: 465px) {
+  .tile-btn {
+    font-size: clamp(14pt, 3.2vw, calc(22px + var(--font-adjust)));
+  }
+}
+
+/* Plain tiles (quizzes/videos/resources/tools/etc.) have no difficulty or
+   achievement bands - just center the raw label text with some breathing
+   room from the edges. */
+.tile-btn:not(.game-tile) {
+  padding: 10% 6px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+/* Game tiles stack three real rows - difficulty band, label, achievement
+   band (see `order` below) - instead of overlaying the bands on top of a
+   percentage-padded label. Each band sizes to its own content and the
+   label (flex: 1 1 auto) absorbs whatever space is left, so there's no
+   padding math to keep in sync with the bands' actual rendered height.
+
+   Background is a level-based gradient (vivid hue -> dark shade) driven by
+   the --tile-grad-from/--tile-grad-to custom properties script.js sets per
+   tile from DIFFICULTY_BANDS, so harder levels read as visually "heavier"
+   at a glance. Falls back to the plain surface colour if those aren't set. */
+.game-tile {
+  padding: 0;
+  background: linear-gradient(135deg, var(--tile-grad-from, var(--bg-surface)) 0%, var(--tile-grad-to, var(--bg-elevated)) 100%);
+}
+
+.tile-label {
+  order: 2;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 6px;
+  overflow: hidden; /* guarantees the label can never bleed into the band rows */
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
+  /* The gradient background (.game-tile) is always dark-toned regardless of
+     theme, so force white text here too - same reasoning as the bands below
+     already forcing #fff. Without this, light theme's dark --text-main would
+     be unreadable against the gradient. */
+  color: #fff;
+}
+
+/* Difficulty & achievement bands injected by script.js - real flex rows
+   (positioned top/bottom via `order`), not absolutely-positioned overlays */
+.tile-difficulty,
+.tile-achievement {
+  order: 1;
+  position: relative; /* shimmer ::after below anchors to this */
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 6px;
+  overflow: hidden; /* needed so script.js's ".." truncation (below) actually clips */
+  pointer-events: none;
+  opacity: 1;
+  /* Floor raised to 12pt (was 11px ~8.25pt) = 16px. Ceiling must be above
+     that in px terms (14px was actually below the floor - same mistake
+     as before) so this actually scales instead of collapsing to a
+     constant. */
+  font-size: clamp(max(11pt, calc(12pt + var(--font-adjust))), 2vw, max(11pt, calc(20px + var(--font-adjust))));
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: 0.4px;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+  white-space: nowrap;
+}
+.tile-achievement { order: 3; overflow: hidden; }
+
+.tile-achievement:not(.tile-achievement--unplayed)::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 35%;
+  height: 200%;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255,255,255,0.6) 50%,
+    transparent 100%
+  );
+  transform: skewX(-15deg);
+  animation: achievementShimmer 4s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes achievementShimmer {
+  from { left: -60%; }
+  to   { left: 130%; }
+}
+
+/* Bands used to be hidden entirely below 300px because the text would
+   wrap at that width. Instead they now stay visible at every width -
+   script.js measures each band and, if its text would overflow/wrap,
+   trims characters off the end and appends ".." so it always stays on
+   one line (see fitBandTextToAvoidOverflow in script.js). */
+
+.tile-btn:active { transform: translateY(6px); box-shadow: 0 0px 0 var(--bg-elevated); background: var(--bg-elevated); }
+.tile-btn:hover { border-color: var(--accent); }
+
+/* Wrapper for collapsible category groups (e.g. Beginner, Intermediate...) */
+.games-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.category-group .tile-grid {
+  margin-top: 10px;
+}
+
+.category-group.collapsed .tile-grid {
+  display: none;
+}
+
+/* Category Heading - click/tap to collapse or expand its games */
+.category-title {
+  font-size: max(11pt, calc(16px + var(--font-adjust)));
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-top: 12px;
+  margin-bottom: 0px;
+  border-bottom: 2px solid var(--bg-elevated);
+  padding-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-title:hover { color: var(--text-main); }
+
+.category-arrow {
+  font-size: max(11pt, calc(14px + var(--font-adjust)));
+  line-height: 1;
+}
+
+/* --- Settings & Form Inputs --- */
+.settings-group { margin-bottom: 20px; }
+.settings-label { display: block; font-size: max(11pt, calc(15px + var(--font-adjust))); font-weight: 800; color: var(--text-muted); margin-bottom: 12px; border-bottom: 1px solid var(--bg-elevated); padding-bottom: 4px; }
+
+/* Custom Form Rows */
+.checkbox-row, .radio-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: max(11pt, calc(16px + var(--font-adjust)));
+  color: var(--text-main);
+  font-weight: 600;
+}
+.checkbox-row input, .radio-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.checkbox-row label, .radio-row label { cursor: pointer; user-select: none; }
+
+.text-input {
+  width: 100%; background: var(--bg-base); border: 2px solid var(--bg-elevated);
+  color: var(--text-input); font-size: max(11pt, calc(16px + var(--font-adjust))); font-family: var(--font-main);
+  font-weight: 600; padding: 16px; border-radius: var(--radius-sm);
+  outline: none; transition: border-color 0.2s;
+}
+.text-input:focus { border-color: var(--accent); }
+
+/* --- Modals --- */
+.modal {
+  position: fixed; inset: 0; background: var(--bg-modal);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; padding: 12px; opacity: 1; transition: opacity 0.2s;
+}
+
+.modalCard {
+  width: 100%; max-width: 500px; background: var(--bg-surface);
+  border-radius: var(--radius-lg); padding: 24px 20px;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.5); border: 2px solid var(--bg-elevated);
+  max-height: 90vh; overflow-y: hidden;
+  display: flex; flex-direction: column;
+  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalCard-sm {
+  max-width: 360px;
+  padding: 20px 16px;
+}
+.modalCard-sm .modalTitle {
+  font-size: max(11pt, calc(20px + var(--font-adjust)));
+  margin-bottom: 12px;
+}
+
+body.light-theme .modalCard { box-shadow: 0 -10px 40px rgba(0,0,0,0.15); }
+body.light-theme .modalBody {
+  background:
+    linear-gradient(var(--bg-base), var(--bg-base) 50%, transparent)     top    / 100% 28px local  no-repeat,
+    linear-gradient(transparent, var(--bg-base) 50%, var(--bg-base))      bottom / 100% 28px local  no-repeat,
+    radial-gradient(farthest-side at 50% 0%,   rgba(0,0,0,0.08), transparent) top    / 100% 10px scroll no-repeat,
+    radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,0.08), transparent) bottom / 100% 10px scroll no-repeat,
+    var(--bg-base);
+}
+
+@keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.modalTitle { font-size: max(11pt, calc(22px + var(--font-adjust))); font-weight: 900; text-align: center; margin-bottom: 16px; color: var(--text-main); }
+.modalBody {
+  font-size: max(11pt, calc(15px + var(--font-adjust))); color: var(--text-muted); text-align: center; margin-bottom: 12px; font-weight: 500;
+  flex: 1 1 auto; overflow-y: auto; min-height: 0;
+
+  /* Distinct scrollable zone */
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--bg-elevated);
+  padding: 12px 14px;
+
+  /* Scroll-shadow effect: gradients with local attachment act as covers that
+     hide the fixed-attachment shadow gradients when the user is already at
+     that edge — so shadows only appear when there is more content to scroll. */
+  background:
+    linear-gradient(var(--bg-base), var(--bg-base) 50%, transparent)     top    / 100% 28px local  no-repeat,
+    linear-gradient(transparent, var(--bg-base) 50%, var(--bg-base))      bottom / 100% 28px local  no-repeat,
+    radial-gradient(farthest-side at 50% 0%,   rgba(0,0,0,0.18), transparent) top    / 100% 10px scroll no-repeat,
+    radial-gradient(farthest-side at 50% 100%, rgba(0,0,0,0.18), transparent) bottom / 100% 10px scroll no-repeat,
+    var(--bg-base);
+}
+.modalBody p { margin-bottom: 12px; }
+.text-left { text-align: left; }
+.modalActions { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; flex-shrink: 0; }
+.side-by-side-actions { flex-direction: row !important; gap: 8px !important; margin-top: 8px; }
+.side-by-side-actions .btn { flex: 1; margin: 0 !important; }
+
+/* Global intro modal contract — all games get side-by-side Back Home / Advance automatically */
+#introModal .modalActions { flex-direction: row; gap: 8px; margin-top: 8px; }
+#introModal .modalActions .btn { flex: 1; width: auto; margin: 0; }
+
+@keyframes ringPulse { 0% { outline: 0px solid var(--ringColor); } 50% { outline: 8px solid var(--ringColor); } 100% { outline: 0px solid rgba(0,0,0,0); } }
+.pulse { --ringColor: var(--accent-glow); animation: ringPulse 1.5s ease-in-out infinite; }
+
+/* --- Footer --- */
+.app-footer {
+  text-align: center; margin-top: auto; padding-top: 32px;
+  font-size: max(11pt, calc(13px + var(--font-adjust))); font-weight: 700; color: var(--text-muted); 
+  opacity: 0.5;
+}

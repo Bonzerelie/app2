@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
+  <meta name="theme-color" content="#0f172a"/>
+  <title>Polyrhythm Generator - Ear Training Lab</title>
+  <link href="../../shared/global.css" rel="stylesheet"/>
+  <link href="polyrhythmgeneratorstyle.css" rel="stylesheet"/>
+</head>
+<body>
+  <div class="app poly-page">
+
+    <header class="hero">
+      <div aria-label="The Ear Training Lab" class="app-titleWrap">
+        <img alt="The Ear Training Lab" class="app-titleImg img-dark" src="../../images/hometitle.png"
+             onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <img alt="The Ear Training Lab" class="app-titleImg img-light" src="../../images/titlelight.png"
+             onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');"/>
+        <h1 id="fallbackTitle" class="fallback-title hidden">The Ear Training Lab</h1>
+      </div>
+    </header>
+
+    <h2 class="gameMainTitle">Polyrhythm Generator 🥁</h2>
+
+    <section aria-label="controls" class="controlsPanel">
+      <div class="actionsGrid">
+        <button id="homeBtn"      class="btn icon-btn primary"        type="button" aria-label="Home" title="Home">🏠</button>
+        <button id="btn-play"     class="btn primary   flex-text-btn" type="button">▶ Play</button>
+        <button id="btn-reset"    class="btn btn-teal  flex-text-btn" type="button">🔄 Reset</button>
+      </div>
+    </section>
+
+    <!-- Stacked: canvas tile above, beat tiles below -->
+    <div class="poly-stack">
+
+      <!-- Canvas tile: animation on left, BPM + ratio on right -->
+      <div class="poly-tile poly-canvas-tile">
+        <div class="poly-canvas-area">
+          <canvas id="visuals"></canvas>
+        </div>
+        <div id="bpm-container">
+          <div id="bpm-number">120</div>
+          <div id="bpm-label">BPM</div>
+          <div id="poly-ratio">3/4</div>
+          <div class="poly-bpm-hint">Click / click &amp; drag<br>to change</div>
+        </div>
+      </div>
+
+      <!-- Beat selection tiles -->
+      <div class="poly-tile poly-ctrl-tile">
+        <div class="poly-beat-label">Active Rhythms</div>
+        <div class="poly-beat-grid" id="beatGrid"></div>
+
+        <div class="poly-inline-settings">
+          <div class="poly-setting-row">
+            <div class="poly-setting-info">
+              <span class="poly-setting-name">Individual Pitches</span>
+              <span class="poly-setting-desc">Each rhythm plays its own unique pitch</span>
+            </div>
+            <button id="toggle-pitches" class="poly-toggle poly-toggle--on" type="button">ON</button>
+          </div>
+          <div class="poly-setting-row">
+            <div class="poly-setting-info">
+              <span class="poly-setting-name">Accented Downbeat</span>
+              <span class="poly-setting-desc">First beat of each cycle plays louder</span>
+            </div>
+            <button id="toggle-accent" class="poly-toggle poly-toggle--on poly-toggle--locked" type="button" disabled>ON</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="polyrhythmgeneratorscript.js"></script>
+</body>
+</html>
